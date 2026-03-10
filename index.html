@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — DevForm</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="page">
+
+    <div class="form-panel">
+
+      <div class="panel-header">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">DevForm</span>
+        </div>
+        <h1>Create Account</h1>
+        <p>Join thousands of developers. Fill in the details below.</p>
+      </div>
+
+      <!-- SUCCESS BANNER -->
+      <div class="success-banner" id="successBanner" aria-live="polite">
+        <span class="success-icon">✓</span>
+        <div>
+          <strong>Registration Successful!</strong>
+          <span>Your data has been saved. Welcome aboard.</span>
+        </div>
+      </div>
+
+      <form id="regForm" novalidate autocomplete="off">
+
+        <!-- FULL NAME -->
+        <div class="field-group" id="group-name">
+          <label for="name">
+            <span class="label-text">Full Name</span>
+            <span class="label-check" id="check-name">✓</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="name" name="name" placeholder="e.g. Arjun Sharma" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="err-name"></span>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field-group" id="group-email">
+          <label for="email">
+            <span class="label-text">Email Address</span>
+            <span class="label-check" id="check-email">✓</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="err-email"></span>
+        </div>
+
+        <!-- PHONE -->
+        <div class="field-group" id="group-phone">
+          <label for="phone">
+            <span class="label-text">Phone Number</span>
+            <span class="label-check" id="check-phone">✓</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">📱</span>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="off" maxlength="10" />
+          </div>
+          <span class="error-msg" id="err-phone"></span>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field-group" id="group-password">
+          <label for="password">
+            <span class="label-text">Password</span>
+            <span class="label-check" id="check-password">✓</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">
+              <span id="eyeIcon">👁</span>
+            </button>
+          </div>
+          <span class="error-msg" id="err-password"></span>
+
+          <!-- STRENGTH METER -->
+          <div class="strength-wrap" id="strengthWrap">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel"></span>
+          </div>
+          <ul class="pw-rules" id="pwRules">
+            <li id="rule-len">8+ characters</li>
+            <li id="rule-upper">Uppercase letter</li>
+            <li id="rule-lower">Lowercase letter</li>
+            <li id="rule-num">Number</li>
+            <li id="rule-special">Special character</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+      </form>
+
+      <p class="submissions-link" id="viewStoredLink">
+        <span>📋</span> View stored registrations (<span id="storedCount">0</span>)
+      </p>
+
+    </div>
+
+    <!-- STORED DATA PANEL -->
+    <div class="stored-panel" id="storedPanel" style="display:none">
+      <div class="stored-header">
+        <h2>Stored Registrations</h2>
+        <button class="btn-close" id="closeStored">✕ Close</button>
+      </div>
+      <div class="stored-list" id="storedList"></div>
+      <button class="btn-clear" id="clearAll">🗑 Clear All Data</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
